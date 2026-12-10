@@ -203,7 +203,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.3rem)!important;letter-spacing:.08em!important
  .nums__l{grid-template-columns:repeat(2,1fr);row-gap:32px}
  .halls__grid{grid-template-columns:1fr!important}
 }
-.btn:disabled{opacity:.6;cursor:progress}.t-rec:has(form.t-form){display:none!important}@media(min-width:901px){.dts{flex-wrap:wrap;overflow:visible}.dts label{flex:0 0 calc((100% - 70px)/8)}}</style>
+.btn:disabled{opacity:.6;cursor:progress}.t-rec:has(form.t-form){position:absolute!important;left:-10000px!important;width:1px!important;overflow:hidden!important}@media(min-width:901px){.dts{flex-wrap:wrap;overflow:visible}.dts label{flex:0 0 calc((100% - 70px)/8)}}</style>
 <script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash){history.replaceState(null,'',location.pathname+location.search)}addEventListener('load',function(){scrollTo(0,0)});</script>
 </head>
 <body>
@@ -556,7 +556,7 @@ if(!im||(im.complete&&im.naturalWidth))finish();else{im.addEventListener('load',
   form.addEventListener('submit',function(e){e.preventDefault();if(sending)return;if(bad(p,p.value.replace(/\D/g,'').length<11)){p.focus();return}
     var tf=tform();
     if(!tf){show('<h3>Заявка собрана</h3><p>Отправка заявок здесь не подключена. Чтобы забронировать дату, позвоните по номеру '+TEL+'.</p>');return}
-    var n=+gr.value,data=[['place','Банкет Well Well'],['occasion',evv()],['date',dstr()],['guests',n+' '+word(n)],['extra','Well Well: '+hall(evv(),n)],['Phone',p.value],['agree','Согласие на обработку персональных данных (кнопка «Забронировать»)']];
+    var n=+gr.value,data=[['place','Банкет Well Well'],['occasion',evv()],['date',dstr()],['guests',n+' '+word(n)],['extra','WELL WELL · '+evv()+' · '+n+' '+word(n)+' · '+hall(evv(),n)],['Phone',p.value],['agree','Согласие на обработку персональных данных (кнопка «Забронировать»)']];
     data.forEach(function(x){var i=tf.querySelector('input[name="'+x[0]+'"]');if(!i){i=D.createElement('input');i.type='hidden';i.name=x[0];tf.appendChild(i)}i.value=x[1]});
     var b=$('bk-send'),bt=b.textContent,fin=false,mo,tm;sending=true;b.disabled=true;b.textContent='Отправляем…';
     function end(ok){if(fin)return;fin=true;sending=false;b.disabled=false;b.textContent=bt;clearTimeout(tm);if(mo)mo.disconnect();

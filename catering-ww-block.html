@@ -9,15 +9,15 @@
       <p class="lead" data-rise style="--d:200ms">Музыкальное бистро в центре Москвы для вечеров до 100 гостей: банкет или фуршет, концерт, караоке. Кухня «Рыбы Моей» этажом выше.</p>
       <div class="cta-row" data-rise style="--d:300ms">
         <a class="btn btn-main mag" href="#contact" data-occasion="Вечер в Well Well">Забронировать Well Well <span class="arr" aria-hidden="true"></span></a>
-        <button class="btn btn-line wwg-open" type="button" data-wwg="0">Галерея · 13 фото</button>
+        <button class="btn btn-line wwg-open" type="button" data-wwg="0">Галерея <span class="arr" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="ww-media">
-      <figure class="big" data-unveil style="--d:0ms"><img class="wwg-tile" data-wwg="0" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-hall.webp" width="1000" height="1500" alt="Концертный зал Well Well: круглые столы под скатертями и золотые люстры" loading="lazy" decoding="async"></figure>
-      <figure data-unveil style="--d:100ms"><img class="wwg-tile" data-wwg="3" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-stage.webp" width="600" height="900" alt="Сервированный стол у сцены с розовой подсветкой" loading="lazy" decoding="async"></figure>
-      <figure data-unveil style="--d:200ms"><img class="wwg-tile" data-wwg="10" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-karaoke.webp" width="600" height="900" alt="Караоке-зал: красный бархатный диван и круглый стол" loading="lazy" decoding="async"></figure>
-      <figure data-unveil style="--d:300ms"><img class="wwg-tile" data-wwg="11" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-vip.webp" width="600" height="900" alt="VIP-комната с красными диванами и торшером" loading="lazy" decoding="async"></figure>
-      <figure data-unveil style="--d:400ms"><img class="wwg-tile" data-wwg="6" src="https://nikitazhuravlev229-star.github.io/wellwell/tables.webp" width="1333" height="2000" alt="Круглые столы у сцены с подсвеченной аркой" loading="lazy" decoding="async"></figure>
+      <figure class="big" data-unveil style="--d:0ms"><img class="wwg-tile" data-wwg="0" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-hall.webp" width="700" height="1050" alt="Концертный зал Well Well: круглые столы под скатертями и золотые люстры" loading="lazy" decoding="async"></figure>
+      <figure data-unveil style="--d:100ms"><img class="wwg-tile" data-wwg="3" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-stage.webp" width="400" height="600" alt="Сервированный стол у сцены с розовой подсветкой" loading="lazy" decoding="async"></figure>
+      <figure data-unveil style="--d:200ms"><img class="wwg-tile" data-wwg="10" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-karaoke.webp" width="400" height="600" alt="Караоке-зал: красный бархатный диван и круглый стол" loading="lazy" decoding="async"></figure>
+      <figure data-unveil style="--d:300ms"><img class="wwg-tile" data-wwg="11" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-vip.webp" width="400" height="600" alt="VIP-комната с красными диванами и торшером" loading="lazy" decoding="async"></figure>
+      <figure data-unveil style="--d:400ms"><img class="wwg-tile" data-wwg="6" src="https://nikitazhuravlev229-star.github.io/wellwell/cw-tables.webp" width="400" height="600" alt="Круглые столы у сцены с подсвеченной аркой" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -75,7 +75,7 @@
   var box=document.getElementById('wwg');if(!box||box.dataset.ready)return;box.dataset.ready='1';
   var img=document.getElementById('wwg-img'),cap=document.getElementById('wwg-cap'),cnt=document.getElementById('wwg-count');
   var i=0,last=null,cache={};
-  function src(k){return B+P[k][0]+'.webp'}
+  function src(k){return B+'cg-'+P[k][0]+'.webp'}
   function pre(k){k=(k+P.length)%P.length;if(!cache[k]){var im=new Image();im.decoding='async';im.src=src(k);cache[k]=im}}
   function show(k){
     i=(k+P.length)%P.length;img.classList.add('ld');
@@ -117,6 +117,10 @@
   box.addEventListener('touchmove',function(e){e.preventDefault();e.stopPropagation()},{passive:false});
   box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;e.stopPropagation();
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1);else if(dy>90)close()},{passive:true});
+  // плитка и первые фото галереи начинают грузиться заранее, за два экрана до блока
+  var sec=document.getElementById('wellwell');
+  function warm(){[].forEach.call(sec.querySelectorAll('img[loading=lazy]'),function(im){im.loading='eager'});pre(0);pre(1)}
+  if(sec&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){warm();io.disconnect()}},{rootMargin:'200% 0px'});io.observe(sec)}else if(sec)warm();
   // галерея должна быть поверх всего сайта, а не внутри секции с анимациями
   document.body.appendChild(box);
 })();

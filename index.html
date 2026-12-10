@@ -203,7 +203,7 @@ h2{font-size:clamp(1.5rem,2.6vw,2.3rem)!important;letter-spacing:.08em!important
  .nums__l{grid-template-columns:repeat(2,1fr);row-gap:32px}
  .halls__grid{grid-template-columns:1fr!important}
 }
-.dts label.busy{cursor:not-allowed}.dts label.busy span{opacity:.42}.dts label.busy b{text-decoration:line-through;text-decoration-thickness:2px}.cl__g button.busy{text-decoration:line-through;opacity:.35}.btn:disabled{opacity:.6;cursor:progress}.t-rec:has(form.t-form){display:none!important}@media(min-width:901px){.dts{flex-wrap:wrap;overflow:visible}.dts label{flex:0 0 calc((100% - 70px)/8)}}</style>
+.btn:disabled{opacity:.6;cursor:progress}.t-rec:has(form.t-form){display:none!important}@media(min-width:901px){.dts{flex-wrap:wrap;overflow:visible}.dts label{flex:0 0 calc((100% - 70px)/8)}}</style>
 <script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash){history.replaceState(null,'',location.pathname+location.search)}addEventListener('load',function(){scrollTo(0,0)});</script>
 </head>
 <body>
@@ -528,16 +528,11 @@ if(!im||(im.complete&&im.naturalWidth))finish();else{im.addEventListener('load',
   (function(){var x=new Date(today),h='';x.setDate(x.getDate()+1);
     for(var c=0;c<14;c++){var w=x.getDay();h+='<label><input type="radio" name="day" value="'+x.getFullYear()+'-'+two(x.getMonth()+1)+'-'+two(x.getDate())+'" data-t="'+fmt(x)+'"'+(c?'':' checked')+'><span><small>'+DOW[w]+'</small><b>'+x.getDate()+'</b><small>'+MONG[x.getMonth()]+'</small></span></label>';x.setDate(x.getDate()+1)}
     $('dts').innerHTML=h+'<label><input type="radio" name="day" value=""><span><small>нужен</small><b>…</b><small>другой день</small></span></label>';dm.min=today.getFullYear()+'-'+two(today.getMonth()+1)+'-'+two(today.getDate())})();
-  // Занятые даты: список приходит из таблицы учёта (WW_BUSY_URL), даты в формате ГГГГ-ММ-ДД
-  var BUSY={};
-  function markBusy(){var first=null;[].forEach.call($('dts').querySelectorAll('input[name=day]'),function(i){if(!i.value)return;var b=!!BUSY[i.value],l=i.parentNode;i.disabled=b;l.classList.toggle('busy',b);l.querySelector('small:last-child').textContent=b?'занято':MONG[+i.value.slice(5,7)-1];if(b&&i.checked)i.checked=false;if(!b&&!first)first=i});
-    if(!day()&&first)first.checked=true;if(dm.value&&BUSY[dm.value])dm.value='';sync()}
-  (function(){var u=window.WW_BUSY_URL;if(!u||!window.fetch)return;fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){(d.dates||d||[]).forEach(function(v){BUSY[String(v).slice(0,10)]=1});markBusy();cal()}).catch(function(){})})();
   $('dts').addEventListener('change',function(){sync();if(!$('dto').hidden)$('cl-n').focus({preventScroll:true})});
   var cv=new Date(today.getFullYear(),today.getMonth(),1),MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   function cal(){var y=cv.getFullYear(),m=cv.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),h='';
     ['пн','вт','ср','чт','пт','сб','вс'].forEach(function(x){h+='<i>'+x+'</i>'});for(var i=0;i<f;i++)h+='<span></span>';
-    for(var k=1;k<=n;k++){var v=y+'-'+two(m+1)+'-'+two(k);h+='<button type="button" data-v="'+v+'"'+(new Date(y,m,k)<=today||BUSY[v]?' disabled':'')+(BUSY[v]?' class="busy" title="Занято"':dm.value===v?' class="on" aria-pressed="true"':'')+' aria-label="'+k+' '+MONG[m]+(BUSY[v]?', занято':'')+'">'+k+'</button>'}
+    for(var k=1;k<=n;k++){var v=y+'-'+two(m+1)+'-'+two(k);h+='<button type="button" data-v="'+v+'"'+(new Date(y,m,k)<=today?' disabled':'')+(dm.value===v?' class="on" aria-pressed="true"':'')+' aria-label="'+k+' '+MONG[m]+'">'+k+'</button>'}
     $('cl-g').innerHTML=h;$('cl-m').textContent=MON[m]+' '+y;$('cl-p').disabled=+cv<=+new Date(today.getFullYear(),today.getMonth(),1)}
   $('cl-p').addEventListener('click',function(){cv.setMonth(cv.getMonth()-1);cal()});$('cl-n').addEventListener('click',function(){cv.setMonth(cv.getMonth()+1);cal()});
   $('cl-g').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;dm.value=b.getAttribute('data-v');cal();var o=$('cl-g').querySelector('.on');if(o)o.focus()});
